@@ -1,0 +1,96 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Unions of Schreier sets with prescribed minimum]{Counting unions of Schreier sets with prescribed minimum and maximum}
+\author{Jamar Johnson}
+\address{Independent researcher}
+\date{November 29, 2026}
+
+\begin{document}
+\begin{abstract}
+A finite set $X$ of positive integers is a Schreier set if $|X|\le\min X$, and a second-order Schreier set if it is a union of at most $\min X$ Schreier sets. Kim recently counted the second-order Schreier sets with minimum $2$ and maximum $n$ by a convolution of Fibonacci numbers, and asked for the count when the minimum is $a>2$. We answer this for every $a$: the number of sets with minimum $a$ and maximum $n$ that are unions of at most $k$ Schreier sets has generating function $(1-x)\bigl(x^a-\Phi^k(x)^a\bigr)/(1-2x)$, where $\Phi^k$ is the $k$-fold iterate of $\Phi(u)=u^2/(1-u)$; the second-order Schreier sets are the case $k=a$. For $a=3$ the answer is not a double convolution of Fibonacci numbers: a new quartic factor $1-2x+x^3-x^4$ appears.
+\end{abstract}
+\maketitle
+
+\section{Introduction and result}
+A finite set $X\subset\mathbb{Z}_{>0}$ is a \emph{Schreier set} if it is empty or $|X|\le\min X$~\cite{Sch}. Following Kim~\cite{Kim}, a nonempty finite set $X$ is a \emph{second-order Schreier set} if $X=X_1\cup\dots\cup X_d$ with every $X_i$ a Schreier set and $d\le\min X$; let $S_2(a,n)$ be the family of second-order Schreier sets with minimum $a$ and maximum $n$. Kim proves~\cite[Theorem 1.5]{Kim} that $|S_2(2,n+4)|=1+\sum_{i=0}^{n}F_{i+1}F_{n+2-i}$, where $F_j$ are the Fibonacci numbers, and asks in the final section whether $|S_2(a,n)|$ can be expressed through known sequences for $a>2$, in particular whether $|S_2(3,n)|$ comes from a double convolution of Fibonacci numbers.
+
+For integers $a\ge1$, $k\ge0$ and $n\ge a$ let $N_k(a,n)$ be the number of sets $X$ with $\min X=a$ and $\max X=n$ that are unions of at most $k$ Schreier sets. Thus $|S_2(a,n)|=N_a(a,n)$. Let
+\[
+\Phi(u)=\frac{u^2}{1-u},\qquad \Phi^0(x)=x,\quad \Phi^{k+1}(x)=\Phi\bigl(\Phi^{k}(x)\bigr),
+\]
+as formal power series in $x$; explicitly $\Phi^k(x)=x^{2^k}/E_k(x)$ with $E_0=1$ and $E_{k+1}=E_k\,(E_k-x^{2^k})$, so $E_1=1-x$, $E_2=(1-x)(1-x-x^2)$, $E_3=E_2\,(1-2x+x^3-x^4)$.
+
+\begin{theorem}\label{thm}
+For all $a\ge1$ and $k\ge0$,
+\[
+\sum_{n\ge a}N_k(a,n)\,x^n=\frac{(1-x)\,\bigl(x^a-\Phi^k(x)^a\bigr)}{1-2x}.
+\]
+In particular $\displaystyle\sum_{n\ge a}|S_2(a,n)|\,x^n=\frac{(1-x)\,\bigl(x^a-\Phi^a(x)^a\bigr)}{1-2x}$.
+\end{theorem}
+Since $\Phi(1/2)=1/2$, the numerator vanishes at $x=1/2$ and the right-hand side is a rational function whose denominator divides $E_k^a$. As the number of all sets with minimum $a$ and maximum $n$ has generating function $x^a(1-x)/(1-2x)$, the theorem says equivalently that the sets which are \emph{not} unions of $k$ Schreier sets have generating function $(1-x)\Phi^k(x)^a/(1-2x)$.
+
+\begin{corollary}\label{cor}
+\begin{enumerate}
+\item $N_k(a,n)=2^{\,n-a-1}$ for $a<n<a\,2^k$, and $N_k(a,a2^k)=2^{\,a2^k-a-1}-1$: every set with minimum $a$ and maximum below $a2^k$ is a union of $k$ Schreier sets, and exactly one set with maximum $a2^k$ is not.
+\item $(a=k=2)$\quad $\sum_n|S_2(2,n)|x^n=\dfrac{x^2(1-2x+2x^3)}{(1-x)(1-x-x^2)^2}$, which is Kim's theorem.
+\item $(a=k=3)$\quad $\sum_n|S_2(3,n)|x^n$ is a rational function with denominator $(1-x)^2(1-x-x^2)^3(1-2x+x^3-x^4)^3$. Its coefficients are $2^{n-4}$ for $4\le n\le 23$ and then $1048575$, $2097139$, $4194206$, $8388054$, $16774615$, $33543731,\dots$ for $n=24,25,\dots$; they grow like a constant times $n^2\beta^n$, where $\beta=1.86676\ldots$ is the reciprocal of the smallest positive root of $1-2x+x^3-x^4$. In particular $|S_2(3,n)|$ is not obtained from convolutions of Fibonacci numbers alone.
+\item Summing over $a$, the number of sets with maximum $n$ that are unions of at most $k$ Schreier sets has generating function $\dfrac{1-x}{1-2x}\Bigl(\dfrac{x}{1-x}-\dfrac{\Phi^k(x)}{1-\Phi^k(x)}\Bigr)$, which is $x/(1-x-x^2)$ for $k=1$ and $x/(1-2x+x^3-x^4)$ for $k=2$.
+\end{enumerate}
+\end{corollary}
+Part (4) concerns the quantity studied by Beanland, Gorovoy, Hodor and Homza~\cite{BGHH}, who prove that for each $k$ it satisfies a linear recurrence whose characteristic polynomials are given by $p_0(X)=X-1$, $p_{k+1}(X)=p_k(X(X-1))$. This is the same iteration: $\Phi(1/X)=1/(X(X-1))$, and for instance $x^4p_2(1/x)=1-2x+x^3-x^4$. Theorem~\ref{thm} refines their count by the minimum, which is what Kim's question requires, and gives the generating functions in closed form.
+
+\section{Proof}
+For a nonempty finite set $X=\{x_1<x_2<\dots\}$ define its \emph{greedy splitting}: the first block consists of the first $\min(x_1,|X|)$ elements of $X$, and the remaining elements are split in the same way. Every block is a Schreier set, and every block except possibly the last is \emph{full}: it has as many elements as its minimum.
+
+\begin{lemma}\label{lem:greedy}
+A nonempty finite set is a union of at most $k$ Schreier sets if and only if its greedy splitting has at most $k$ blocks.
+\end{lemma}
+\begin{proof}
+One direction is clear. For the other, let $X=X_1\cup\dots\cup X_d$ with all $X_i$ Schreier and $x_1=\min X\in X_1$; we show by induction on $d$ that the greedy splitting has at most $d$ blocks. Let $G$ be the first greedy block. If $G=X$ we are done. Otherwise $|G|=x_1\ge|X_1|$, so $|X_1\setminus G|\le|G\setminus X_1|$; choose an injection $\varphi:X_1\setminus G\to G\setminus X_1$ and, for each $e\in X_1\setminus G$, an index $j(e)\ge2$ with $\varphi(e)\in X_{j(e)}$. For $j\ge2$ put $Y_j=(X_j\setminus G)\cup\{e:j(e)=j\}$. Then $|Y_j|\le|X_j|$, because each added $e$ corresponds to a different removed element $\varphi(e)\in X_j\cap G$, and $\min Y_j\ge\min X_j$, because an added $e$ exceeds $\varphi(e)\in X_j$. So the $Y_j$ are Schreier sets and $X\setminus G=Y_2\cup\dots\cup Y_d$. By induction the greedy splitting of $X\setminus G$, which is the rest of the greedy splitting of $X$, has at most $d-1$ blocks.
+\end{proof}
+For $k=\min X$ this is Lemma~2.1 of~\cite{Kim}.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Give a set the weight $x^{\max}$ and put $w=x/(1-x)$. All series below are formal power series in $x$.
+
+\emph{One block.} A Schreier set with minimum $m$ and $s+1$ elements ($0\le s\le m-1$) whose maximum is $m+L$ is determined by choosing $s-1$ elements strictly between, so there are $\binom{L-1}{s-1}$ of them for $s\ge1$, and $\sum_{L}\binom{L-1}{s-1}x^{L}=w^s$. Hence the sets with minimum $m$ consisting of a single greedy block have generating function
+\begin{equation}\label{eq:one}
+x^m\sum_{s=0}^{m-1}w^s=\frac{(xw)^m-x^m}{w-1}=\frac{\Phi(x)^m-x^m}{w-1}.
+\end{equation}
+
+\emph{Prepending a full block.} Let $u$ be a power series without constant term and suppose that some family of sets, for each prescribed minimum $m'$, has generating function $c\,u^{m'}$ with $c$ independent of $m'$. Consider the sets formed by a full block with minimum $m$, say with maximum $m+L$ (there are $\binom{L-1}{m-2}$ such blocks, and one, with $L=0$, if $m=1$), followed after a gap $g\ge1$ by a set of the family with minimum $m'=m+L+g$. Their generating function is
+\begin{equation}\label{eq:op}
+\sum_{L}\binom{L-1}{m-2}\sum_{g\ge1}c\,u^{m+L+g}=c\,u^m\Bigl(\frac{u}{1-u}\Bigr)^{m-1}\frac{u}{1-u}=c\,\Phi(u)^m .
+\end{equation}
+
+\emph{Exactly $r$ blocks.} By~\eqref{eq:one}, the sets with one greedy block are a difference of two families of the form $c\,u^{m}$, with $u=\Phi(x)$ and $u=x$ and $c=1/(w-1)$. A set whose greedy splitting has exactly $r$ blocks is a full block followed by a set with exactly $r-1$ blocks, so by~\eqref{eq:op} and induction the sets with minimum $a$ and exactly $r$ greedy blocks have generating function $\bigl(\Phi^{r}(x)^a-\Phi^{r-1}(x)^a\bigr)/(w-1)$.
+
+By Lemma~\ref{lem:greedy}, summing over $1\le r\le k$ gives $\sum_nN_k(a,n)x^n=\bigl(\Phi^k(x)^a-x^a\bigr)/(w-1)$, and $w-1=(2x-1)/(1-x)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+(1) $\Phi^k(x)^a=x^{a2^k}(1+O(x))$, so the generating function of the sets that are not unions of $k$ Schreier sets is $x^{a2^k}+O(x^{a2^k+1})$. (2) and (3) are the cases $k=a=2,3$ of the theorem, with $\Phi^2(x)=x^4/((1-x)(1-x-x^2))$ and $\Phi^3(x)=x^8/((1-x)(1-x-x^2)(1-2x+x^3-x^4))$; the dominant singularity for $a=3$ is the triple pole at the smallest root of $1-2x+x^3-x^4$. For (2), expanding the right-hand side reproduces $1+\sum_iF_{i+1}F_{n+2-i}$ (checked for $n<90$). (4) follows from $\sum_{a\ge1}v^a=v/(1-v)$.
+\end{proof}
+
+\section{Verification}
+Theorem~\ref{thm} was checked against an enumeration of all subsets for $a\le5$, $n\le24$ (using the definition by unions directly for small sets, and the greedy splitting otherwise), and against an independent dynamic-programming count for $1\le a\le6$, $1\le k\le5$, $n\le65$ and for $k=a\le5$, $n\le95$; programs are at \url{https://github.com/alchemist2014/schreier-unions}. The proof has not been formalized in a proof assistant; a Lean formalization is planned as a later version of this note.
+
+\section*{Use of AI tools}
+The author selected the problem and directed the project. The result, its proof and the text of this note were produced with the AI system Claude Mythos~5.2 (Anthropic), running in Claude Code. The author takes responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{BGHH} K. Beanland, D. Gorovoy, J. Hodor and D. Homza, Counting unions of Schreier sets, \emph{Bull. Aust. Math. Soc.} \textbf{110} (2024), 19--31; arXiv:2211.01049.
+\bibitem{Kim} D. Kim, Counting second-order Schreier sets with minimum 2, arXiv:2611.17371.
+\bibitem{Sch} J. Schreier, Ein Gegenbeispiel zur Theorie der schwachen Konvergenz, \emph{Studia Math.} \textbf{2} (1930), 58--62.
+\end{thebibliography}
+\end{document}
