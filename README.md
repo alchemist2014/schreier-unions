@@ -31,3 +31,6 @@ Research direction: GitHub user alchemist2014 (Jamar Johnson). The result, proof
 AI system Claude Mythos 5.2 (Anthropic, `claude-mythos-5-2`) running in Claude Code.
 
 License: Apache-2.0.
+
+---
+Research directed by Jamar Johnson, independent researcher. ORCID: https://orcid.org/0009-0006-2122-6991 · Research website: https://alchemist2014.github.io/ · Google Scholar: https://scholar.google.com/citations?user=DAL8p6wAAAAJ
